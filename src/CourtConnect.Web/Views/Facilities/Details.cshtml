@@ -1,0 +1,3 @@
+@model FacilityCard
+@{ ViewData["Title"] = Model.Name; }
+<section class="container page"><a asp-action="Index">← All facilities</a><p class="eyebrow">@Model.Sport</p><h1 class="page-title">@Model.Name</h1><div class="grid two"><div class="mini-court detailcourt"><div></div></div><div class="panel"><h2>Make space for your next match.</h2><p>@Model.Description</p><p class="price">RM @Model.HourlyRate.ToString("0.00") <small>/ hour</small></p><hr /><p>Find an available one-hour session.</p><a class="button" asp-controller="Calendar" asp-action="Index" asp-route-facilityId="@Model.Id">Choose a time ↗</a><p class="muted">Reservations require a verified member account.</p></div></div></section>

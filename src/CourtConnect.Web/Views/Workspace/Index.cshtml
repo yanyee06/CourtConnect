@@ -1,0 +1,3 @@
+@model ModuleViewModel[]
+@{ ViewData["Title"] = "Team workspace"; }
+<section class="container page"><p class="eyebrow">DEVELOPMENT WORKSPACE</p><h1 class="page-title">One project. Four owners.</h1><p class="lead">Module boundaries for the team. These previews do not unlock protected pages.</p><div class="grid two">@foreach(var m in Model) { <a class="module-card" asp-action="Module" asp-route-id="@m.Code"><span class="badge">PART @m.Code · @m.Owner</span><h2>@m.Title</h2><p>@string.Join(" · ", m.Core)</p><strong>Open module plan ↗</strong></a> }</div></section>

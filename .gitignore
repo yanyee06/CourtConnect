@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.vs/
+**/*.mdf
+**/*.ldf
+**/appsettings.Local.json
+*.user
+.env
+**/App_Data/mail/

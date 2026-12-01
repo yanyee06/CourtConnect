@@ -1,0 +1,8 @@
+@model CreateBookingViewModel
+@using CourtConnect.Web.Services
+@{ ViewData["Title"] = "Review your booking"; var slot = (FacilitySlot)ViewData["Slot"]!; }
+<section class="container page narrow"><a asp-controller="Calendar" asp-action="Index" asp-route-facilityId="@slot.FacilityId">← Choose another session</a><p class="eyebrow">REVIEW & RESERVE</p><h1 class="page-title">Ready to play?</h1>
+<div class="panel"><h2>@slot.Facility.Name</h2><dl class="details-grid"><dt>Date & start</dt><dd>@BookingPolicy.Display(slot.StartUtc)</dd><dt>Ends</dt><dd>@slot.EndUtc.ToOffset(TimeSpan.FromHours(8)).ToString("HH:mm") MYT</dd><dt>Duration</dt><dd>1 hour</dd><dt>Total</dt><dd class="price">RM @slot.Facility.HourlyRate.ToString("0.00")</dd></dl>
+<form asp-action="Create" method="post"><div asp-validation-summary="All" class="validation" role="alert"></div><input asp-for="FacilitySlotId" type="hidden" />
+<label class="check-label"><input asp-for="AcceptPolicy" required /> <span>I agree to pay within 10 minutes and understand that paid bookings require at least 24 hours' notice to cancel.</span></label><span asp-validation-for="AcceptPolicy" class="validation"></span>
+<button class="button" type="submit">Reserve this session ↗</button><p class="muted">The server will recheck availability and the current price. This step creates an unpaid booking, not a completed payment.</p></form></div></section>

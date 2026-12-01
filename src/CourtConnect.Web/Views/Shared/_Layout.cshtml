@@ -1,0 +1,31 @@
+@inject IWebHostEnvironment HostEnvironment
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · CourtConnect</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/bookings.css" asp-append-version="true" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="container nav">
+    <a class="brand" asp-controller="Home" asp-action="Index"><span class="brandmark">C<span>↗</span></span> CourtConnect<span class="dot">.</span></a>
+    <nav aria-label="Main navigation">
+        <a asp-controller="Facilities" asp-action="Index">Find a court</a>
+        <a asp-controller="Calendar" asp-action="Index">Book a session</a>
+        <a asp-controller="Bookings" asp-action="Index">My bookings</a>
+        @if (HostEnvironment.IsDevelopment()) { <a asp-controller="Workspace" asp-action="Index">Team workspace</a> }
+        @if (User.IsInRole(Roles.Admin)) { <a asp-controller="AdminBookings" asp-action="Index">Manage bookings</a> }
+        <a class="button small" asp-controller="Account" asp-action="Login">Sign in <span>↗</span></a>
+    </nav>
+</div></header>
+@if (HostEnvironment.IsDevelopment()) {
+<div class="notice"><div class="container">TEAM DEVELOPMENT <span>Booking module C included · Account and payment modules require team integration.</span></div></div>
+}
+<main id="main"><div class="container flash-area">@if(TempData["Success"] is string success){<div class="alert success" role="status">@success</div>}@if(TempData["Error"] is string error){<div class="alert error" role="alert">@error</div>}</div>@RenderBody()</main>
+<footer class="container footer"><span class="brand">CourtConnect.</span><span>Sports Facility Booking System</span><span>Built for your next game.</span></footer>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

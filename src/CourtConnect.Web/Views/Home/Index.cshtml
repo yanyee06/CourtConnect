@@ -1,0 +1,42 @@
+@model FacilityCard
+@{
+    ViewData["Title"] = "Book a court";
+    var sports = new[] { "Badminton", "Basketball", "Tennis" };
+}
+
+<link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+<div class="home-page">
+    <div class="container">
+        <section class="home-hero" aria-labelledby="home-title">
+            <div>
+                <h1 id="home-title">Book a court</h1>
+                <p>Choose a badminton, basketball or tennis court and check available time slots.</p>
+                <div class="home-actions">
+                    <a class="button" asp-controller="Calendar" asp-action="Index">Check availability</a>
+                    <a href="#find-a-court">Browse facilities</a>
+                </div>
+            </div>
+            <figure class="home-feature">
+                <img src="~/images/home/badminton.webp" asp-append-version="true"
+                     width="770" height="344" alt="Illustration of an indoor badminton court" />
+                @if (Model is not null)
+                {
+                    <figcaption>@Model.Name · RM@(Model.HourlyRate.ToString("0.##")) / hour</figcaption>
+                }
+            </figure>
+        </section>
+        <section class="home-sports" id="find-a-court" aria-labelledby="sports-title">
+            <h2 id="sports-title">Find a court</h2>
+            <div class="home-sport-grid">
+                @foreach (var sport in sports)
+                {
+                    var imagePath = $"~/images/home/{sport.ToLowerInvariant()}.webp";
+                    <a class="home-sport" asp-controller="Facilities" asp-action="Index" asp-route-sport="@sport">
+                        <img src="@imagePath" asp-append-version="true" width="460" height="134" alt="" loading="lazy" />
+                        <span>@sport</span>
+                    </a>
+                }
+            </div>
+        </section>
+    </div>
+</div>

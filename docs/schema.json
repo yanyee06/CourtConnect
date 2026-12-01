@@ -1,0 +1,1175 @@
+[
+  {
+    "entity": "AccountToken",
+    "table": "AccountTokenRecords",
+    "columns": [
+      {
+        "name": "Id",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "CreatedAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "ExpiresAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Purpose",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "RowVersion",
+        "sqlType": "rowversion",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": true,
+        "foreignKey": []
+      },
+      {
+        "name": "TokenHash",
+        "sqlType": "nvarchar(64)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "UsedAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "UserId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "User"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "TokenHash"
+        ],
+        "unique": true
+      },
+      {
+        "fields": [
+          "UserId"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": [
+      {
+        "fields": [
+          "UserId"
+        ],
+        "target": "User"
+      }
+    ]
+  },
+  {
+    "entity": "BookingNotification",
+    "table": "BookingNotificationRecords",
+    "columns": [
+      {
+        "name": "Id",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Attempts",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "BookingId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "Booking"
+        ]
+      },
+      {
+        "name": "Kind",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "LastError",
+        "sqlType": "nvarchar(500)",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "LeaseUntilUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "RecipientEmail",
+        "sqlType": "nvarchar(254)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "RowVersion",
+        "sqlType": "rowversion",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": true,
+        "foreignKey": []
+      },
+      {
+        "name": "ScheduledAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "SentAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Status",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "BookingId",
+          "Kind"
+        ],
+        "unique": true
+      }
+    ],
+    "relationships": [
+      {
+        "fields": [
+          "BookingId"
+        ],
+        "target": "Booking"
+      }
+    ]
+  },
+  {
+    "entity": "Booking",
+    "table": "BookingRecords",
+    "columns": [
+      {
+        "name": "Id",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "CancellationReason",
+        "sqlType": "nvarchar(250)",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "CancelledAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "CheckInTokenHash",
+        "sqlType": "nvarchar(64)",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "CreatedAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "FacilitySlotId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "FacilitySlot"
+        ]
+      },
+      {
+        "name": "HoldExpiresAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "RowVersion",
+        "sqlType": "rowversion",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": true,
+        "foreignKey": []
+      },
+      {
+        "name": "Status",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "TotalAmount",
+        "sqlType": "decimal(10,2)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "UserId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "User"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "CheckInTokenHash"
+        ],
+        "unique": true
+      },
+      {
+        "fields": [
+          "FacilitySlotId"
+        ],
+        "unique": false
+      },
+      {
+        "fields": [
+          "UserId"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": [
+      {
+        "fields": [
+          "FacilitySlotId"
+        ],
+        "target": "FacilitySlot"
+      },
+      {
+        "fields": [
+          "UserId"
+        ],
+        "target": "User"
+      }
+    ]
+  },
+  {
+    "entity": "CheckIn",
+    "table": "CheckInRecords",
+    "columns": [
+      {
+        "name": "Id",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "BookingId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "Booking"
+        ]
+      },
+      {
+        "name": "CheckedInAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "CheckedInByUserId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "User"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "BookingId"
+        ],
+        "unique": true
+      },
+      {
+        "fields": [
+          "CheckedInByUserId"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": [
+      {
+        "fields": [
+          "BookingId"
+        ],
+        "target": "Booking"
+      },
+      {
+        "fields": [
+          "CheckedInByUserId"
+        ],
+        "target": "User"
+      }
+    ]
+  },
+  {
+    "entity": "FacilityPhoto",
+    "table": "FacilityPhotoRecords",
+    "columns": [
+      {
+        "name": "Id",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "AltText",
+        "sqlType": "nvarchar(150)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "FacilityId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "Facility"
+        ]
+      },
+      {
+        "name": "Path",
+        "sqlType": "nvarchar(255)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "SortOrder",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "FacilityId"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": [
+      {
+        "fields": [
+          "FacilityId"
+        ],
+        "target": "Facility"
+      }
+    ]
+  },
+  {
+    "entity": "Facility",
+    "table": "FacilityRecords",
+    "columns": [
+      {
+        "name": "Id",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Description",
+        "sqlType": "nvarchar(1500)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "HourlyRate",
+        "sqlType": "decimal(10,2)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "IsActive",
+        "sqlType": "bit",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Name",
+        "sqlType": "nvarchar(100)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "RowVersion",
+        "sqlType": "rowversion",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": true,
+        "foreignKey": []
+      },
+      {
+        "name": "SportTypeId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "SportType"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "Name"
+        ],
+        "unique": true
+      },
+      {
+        "fields": [
+          "SportTypeId"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": [
+      {
+        "fields": [
+          "SportTypeId"
+        ],
+        "target": "SportType"
+      }
+    ]
+  },
+  {
+    "entity": "FacilitySlot",
+    "table": "FacilitySlotRecords",
+    "columns": [
+      {
+        "name": "Id",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "BlockReason",
+        "sqlType": "nvarchar(250)",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "EndUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "FacilityId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "Facility"
+        ]
+      },
+      {
+        "name": "IsBlocked",
+        "sqlType": "bit",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "RowVersion",
+        "sqlType": "rowversion",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": true,
+        "foreignKey": []
+      },
+      {
+        "name": "StartUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "FacilityId",
+          "StartUtc"
+        ],
+        "unique": true
+      }
+    ],
+    "relationships": [
+      {
+        "fields": [
+          "FacilityId"
+        ],
+        "target": "Facility"
+      }
+    ]
+  },
+  {
+    "entity": "PaymentEvent",
+    "table": "PaymentEventRecords",
+    "columns": [
+      {
+        "name": "Id",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "EventReference",
+        "sqlType": "nvarchar(200)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "EventType",
+        "sqlType": "nvarchar(100)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "PaymentId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "Payment"
+        ]
+      },
+      {
+        "name": "ProcessedAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Provider",
+        "sqlType": "nvarchar(30)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "ReceivedAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "PaymentId"
+        ],
+        "unique": false
+      },
+      {
+        "fields": [
+          "Provider",
+          "EventReference"
+        ],
+        "unique": true
+      }
+    ],
+    "relationships": [
+      {
+        "fields": [
+          "PaymentId"
+        ],
+        "target": "Payment"
+      }
+    ]
+  },
+  {
+    "entity": "Payment",
+    "table": "PaymentRecords",
+    "columns": [
+      {
+        "name": "Id",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Amount",
+        "sqlType": "decimal(10,2)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "BookingId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "Booking"
+        ]
+      },
+      {
+        "name": "CreatedAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Currency",
+        "sqlType": "nvarchar(3)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "PaidAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Provider",
+        "sqlType": "nvarchar(30)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "ProviderReference",
+        "sqlType": "nvarchar(200)",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "RequestKey",
+        "sqlType": "uniqueidentifier",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "RowVersion",
+        "sqlType": "rowversion",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": true,
+        "foreignKey": []
+      },
+      {
+        "name": "Status",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "BookingId"
+        ],
+        "unique": false
+      },
+      {
+        "fields": [
+          "ProviderReference"
+        ],
+        "unique": true
+      },
+      {
+        "fields": [
+          "RequestKey"
+        ],
+        "unique": true
+      }
+    ],
+    "relationships": [
+      {
+        "fields": [
+          "BookingId"
+        ],
+        "target": "Booking"
+      }
+    ]
+  },
+  {
+    "entity": "Refund",
+    "table": "RefundRecords",
+    "columns": [
+      {
+        "name": "Id",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Amount",
+        "sqlType": "decimal(10,2)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "CompletedAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "CreatedAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "LastError",
+        "sqlType": "nvarchar(500)",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "PaymentId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "Payment"
+        ]
+      },
+      {
+        "name": "ProviderReference",
+        "sqlType": "nvarchar(200)",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Reason",
+        "sqlType": "nvarchar(250)",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "RequestKey",
+        "sqlType": "uniqueidentifier",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "RowVersion",
+        "sqlType": "rowversion",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": true,
+        "foreignKey": []
+      },
+      {
+        "name": "Status",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "PaymentId"
+        ],
+        "unique": true
+      },
+      {
+        "fields": [
+          "ProviderReference"
+        ],
+        "unique": true
+      },
+      {
+        "fields": [
+          "RequestKey"
+        ],
+        "unique": true
+      }
+    ],
+    "relationships": [
+      {
+        "fields": [
+          "PaymentId"
+        ],
+        "target": "Payment"
+      }
+    ]
+  },
+  {
+    "entity": "SlotAllocation",
+    "table": "SlotAllocationRecords",
+    "columns": [
+      {
+        "name": "FacilitySlotId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": [
+          "FacilitySlot"
+        ]
+      },
+      {
+        "name": "BookingId",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": [
+          "Booking"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "BookingId"
+        ],
+        "unique": true
+      }
+    ],
+    "relationships": [
+      {
+        "fields": [
+          "BookingId"
+        ],
+        "target": "Booking"
+      },
+      {
+        "fields": [
+          "FacilitySlotId"
+        ],
+        "target": "FacilitySlot"
+      }
+    ]
+  },
+  {
+    "entity": "SportType",
+    "table": "SportTypeRecords",
+    "columns": [
+      {
+        "name": "Id",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Name",
+        "sqlType": "nvarchar(60)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "Name"
+        ],
+        "unique": true
+      }
+    ],
+    "relationships": []
+  },
+  {
+    "entity": "User",
+    "table": "UserRecords",
+    "columns": [
+      {
+        "name": "Id",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": true,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "CreatedAtUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Email",
+        "sqlType": "nvarchar(254)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "EmailVerified",
+        "sqlType": "bit",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "FailedLoginCount",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "IsActive",
+        "sqlType": "bit",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "LockoutUntilUtc",
+        "sqlType": "datetimeoffset",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Name",
+        "sqlType": "nvarchar(100)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "PasswordHash",
+        "sqlType": "nvarchar(512)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "PhotoPath",
+        "sqlType": "nvarchar(255)",
+        "nullable": true,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "Role",
+        "sqlType": "nvarchar(20)",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      },
+      {
+        "name": "RowVersion",
+        "sqlType": "rowversion",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": true,
+        "foreignKey": []
+      },
+      {
+        "name": "SecurityVersion",
+        "sqlType": "int",
+        "nullable": false,
+        "primaryKey": false,
+        "concurrency": false,
+        "foreignKey": []
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "Email"
+        ],
+        "unique": true
+      }
+    ],
+    "relationships": []
+  }
+]

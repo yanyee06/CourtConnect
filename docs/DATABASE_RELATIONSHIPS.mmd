@@ -1,0 +1,15 @@
+erDiagram
+    User ||--o{ AccountToken : owns
+    User ||--o{ Booking : places
+    SportType ||--o{ Facility : classifies
+    Facility ||--o{ FacilityPhoto : has
+    Facility ||--o{ FacilitySlot : offers
+    FacilitySlot ||--o{ Booking : history
+    FacilitySlot ||--o| SlotAllocation : active
+    Booking ||--o| SlotAllocation : occupies
+    Booking ||--o{ BookingNotification : sends
+    Booking ||--o{ Payment : attempts
+    Payment ||--o{ PaymentEvent : receives
+    Payment ||--o| Refund : refunds
+    Booking ||--o| CheckIn : checks_in
+    User ||--o{ CheckIn : admin_records

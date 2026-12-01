@@ -1,0 +1,10 @@
+@model CatalogueViewModel
+@{ ViewData["Title"] = "Find a court"; }
+<section class="container page"><p class="eyebrow">FIND YOUR SPACE</p><h1 class="page-title">A court for every game.</h1><p class="lead">Browse facilities at our sports centre.</p>
+<form class="filter" method="get"><div><label for="q">Search facilities</label><input id="q" name="q" value="@Model.Query" placeholder="Try Badminton Court 01" maxlength="100" /></div><div><label for="sport">Sport</label><select id="sport" name="sport"><option value="">All sports</option>@foreach (var sport in new[] { "Badminton", "Basketball", "Tennis" }) { <option value="@sport" selected="@(Model.Sport == sport)">@sport</option> }</select></div><button class="button" type="submit">Find courts ↗</button><a asp-action="Index">Reset</a></form>
+<p class="muted">@Model.Facilities.Count facilities @(Model.IsSample ? "· Sample prices, not live availability" : "")</p>
+<div class="grid two">@foreach (var f in Model.Facilities) {
+<article class="facility-card"><div class="mini-court"><div></div><span>@f.Sport</span></div><div class="cardbody"><div class="cardhead"><h2>@f.Name</h2><span class="price">RM @f.HourlyRate.ToString("0.00")<small>/ hour</small></span></div><p>@f.Description</p><a class="textlink" asp-action="Details" asp-route-id="@f.Id">View facility ↗</a></div></article>
+}</div>
+@if (Model.Facilities.Count == 0) { <div class="empty"><h2>No facilities found</h2><p>Try another name or sport.</p><a asp-action="Index">Clear filters</a></div> }
+</section>

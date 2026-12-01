@@ -1,0 +1,17 @@
+@model BookingCalendarViewModel
+@{ ViewData["Title"] = "Choose your time"; }
+<section class="container page" id="booking-calendar" data-slots-url="@Url.Action("Slots", "Calendar")" data-create-url="@Url.Action("Create", "Bookings")">
+    <p class="eyebrow">PLAN YOUR NEXT GAME</p><h1 class="page-title">Your court. Your time.</h1>
+    <p class="lead">Choose a court and an available one-hour session. All times are Malaysia time.</p>
+    @if (Model.IsPreview) { <div class="alert info">Calendar preview. Set up LocalDB and turn off the sample catalogue to use real availability. Preview slots cannot be reserved.</div> }
+    <div class="panel calendar-controls"><div><label for="calendar-facility">Court</label><select id="calendar-facility">
+        @foreach (var f in Model.Facilities) { <option value="@f.Id" selected="@(Model.FacilityId == f.Id)">@f.Name — RM @f.HourlyRate.ToString("0.00") / hour</option> }
+    </select></div><div><label for="calendar-date">Session date</label><input type="date" id="calendar-date" min="@Model.FirstDate.ToString("yyyy-MM-dd")" max="@Model.LastDate.ToString("yyyy-MM-dd")" value="@Model.FirstDate.ToString("yyyy-MM-dd")" /></div><button class="button" type="button" id="calendar-refresh">Refresh availability</button></div>
+    <div class="date-strip" aria-label="Choose a day">@for (var d = Model.FirstDate; d <= Model.LastDate; d = d.AddDays(1)) { <button type="button" class="day-button" data-date="@d.ToString("yyyy-MM-dd")" aria-pressed="@(d == Model.FirstDate ? "true" : "false")"><small>@d.ToString("ddd")</small><strong>@d.ToString("dd")</strong><small>@d.ToString("MMM")</small></button> }</div>
+    <p id="calendar-status" role="status" aria-live="polite">Loading available sessions…</p>
+    <div id="slot-grid" class="slot-grid"></div>
+    <div id="slot-selection" class="panel selection" hidden><h2>Your selected session</h2><p id="selection-text"></p><a id="reserve-link" class="button" href="#">Continue to booking ↗</a><p class="muted">Availability and price are checked again when you submit. A selected session is not held until you create the booking.</p></div>
+    <p class="muted">Book at least 1 hour ahead. After reserving, complete payment within 10 minutes. Paid bookings need at least 24 hours' notice to cancel.</p>
+    <noscript><p>This interactive calendar needs JavaScript. Please enable it and reload the page.</p></noscript>
+</section>
+@section Scripts { <script src="~/js/booking-calendar.js" asp-append-version="true" defer></script> }

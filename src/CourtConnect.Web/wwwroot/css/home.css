@@ -1,0 +1,141 @@
+body:has(.home-page) {
+    background: #f8f6ef;
+}
+
+body:has(.home-page) .topbar .brandmark {
+    display: none;
+}
+
+body:has(.home-page) .topbar .nav,
+.home-page > .container {
+    max-width: 1460px;
+}
+
+.home-page {
+    color: #17412e;
+    padding: clamp(28px, 4vw, 56px) 0 40px;
+}
+
+.home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 60px);
+    margin-bottom: 34px;
+}
+
+.home-hero h1 {
+    font-size: clamp(48px, 6.1vw, 92px);
+    line-height: 1.03;
+    letter-spacing: -.05em;
+    margin: 0 0 16px;
+}
+
+.home-hero p {
+    color: #333a34;
+    font-size: clamp(18px, 2vw, 26px);
+    line-height: 1.4;
+    margin: 0 0 32px;
+    max-width: 34ch;
+}
+
+.home-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.home-actions > a:not(.button) {
+    color: inherit;
+    font-weight: 650;
+    text-underline-offset: 4px;
+}
+
+.home-actions .button {
+    background: #17412e;
+}
+
+.home-actions .button:hover {
+    background: #285b42;
+}
+
+.home-feature {
+    margin: 0;
+}
+
+.home-feature img,
+.home-sport img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+.home-feature img {
+    height: auto;
+    border-radius: 10px;
+}
+
+.home-feature figcaption {
+    color: #333a34;
+    margin-top: 7px;
+}
+
+.home-sports {
+    border-top: 1px solid #c7cfc0;
+    padding-top: 24px;
+}
+
+.home-sports h2 {
+    font-size: clamp(26px, 3vw, 42px);
+    letter-spacing: -.035em;
+    margin: 0 0 22px;
+}
+
+.home-sport-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 24px);
+}
+
+.home-sport {
+    display: block;
+    overflow: hidden;
+    border: 1px solid #bdc9b9;
+    border-radius: 9px;
+    color: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.home-sport img {
+    height: auto;
+    aspect-ratio: 3.25;
+}
+
+.home-sport span {
+    display: block;
+    padding: 9px 16px 12px;
+}
+
+.home-sport:hover {
+    background: #eaf0e5;
+}
+
+.home-page a:focus-visible {
+    outline: 3px solid #366f50;
+    outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .home-sport-grid {
+        grid-template-columns: 1fr;
+    }
+}
